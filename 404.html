@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Hello Storage</title>
+<script>
+  // Leitet s.hello-storage.de/<6-stellige Nummer> auf die Web-App weiter.
+  // Nur diese Adresse ändern, wenn das Backend umzieht – die Aufkleber bleiben gültig.
+  (function () {
+    var ZIEL = 'https://script.google.com/macros/s/AKfycbyrtLFq-jZuAGJQ_Se7f6VV_w53TGotbAS3M8FSQuTdFsnImUb_eE3LN6rshrTcdeXpLA/exec';
+    var pfad = location.pathname;
+    try { pfad = decodeURIComponent(pfad); } catch (e) {}
+    pfad = pfad.replace(/^\/+|\/+$/g, '').replace(/[\s.\-]/g, '');
+    if (/^[1-9][0-9]{5}$/.test(pfad) && ZIEL.indexOf('https://script.google.com/') === 0) {
+      location.replace(ZIEL + '?id=' + pfad);
+    }
+  })();
+</script>
+<style>
+  html, body { margin: 0; height: 100%; background: #171F24; color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { display: flex; align-items: center; justify-content: center; text-align: center; padding: 24px; box-sizing: border-box; }
+  .logo { font-size: 28px; font-weight: 800; } .logo span { color: #F8A81B; }
+  p { color: #9AA6AE; font-size: 18px; }
+</style>
+</head>
+<body>
+  <div>
+    <div class="logo">Hello <span>Storage</span></div>
+    <p>Einen Moment …</p>
+  </div>
+  <script>
+    // Falls keine gültige Nummer: nach kurzer Zeit neutralen Text zeigen
+    setTimeout(function () { document.querySelector('p').textContent = 'Diese Seite gibt es nicht.'; }, 1500);
+  </script>
+</body>
+</html>
